@@ -797,7 +797,7 @@ function switchLocale(){en=!en;render()}
 function render(){if(map){map.remove();map=null}
 document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl'
 const language='<button class="line" onclick="switchLocale()">'+t('EN','عربي')+'</button>',sub=t('حارس المياه الذكي','Smart Water Guardian')
-if(!inside){app.innerHTML='<div class="login"><div class="corner">'+language+'</div><form class="glass" onsubmit="enter(event)">'+logo+'<h2>AQUAGUARD AI</h2>'+sub+'<label>'+t('اسم المستخدم','Username')+'<input dir="ltr" required name="user" placeholder="Username" autocomplete="off"></label><label>'+t('كلمة المرور','Password')+'<input dir="ltr" required name="pin" type="password" placeholder="••••••••" autocomplete="off"></label><small id="hint">'+t('حساب تجريبي','Demo account')+' · <bdi>demo / 2026</bdi></small><button>'+t('تسجيل الدخول','Sign in')+'</button></form></div>';return}
+if(!inside){app.innerHTML='<div class="login"><div class="corner">'+language+'</div><form class="glass" onsubmit="enter(event)">'+logo+'<h2>AQUAGUARD AI</h2>'+sub+'<label>'+t('اسم المستخدم','Username')+'<input dir="ltr" required name="user" placeholder="Username" autocomplete="off"></label><label>'+t('كلمة المرور','Password')+'<input dir="ltr" required name="pin" type="password" placeholder="••••••••" autocomplete="off"></label><small id="hint"></small><button>'+t('تسجيل الدخول','Sign in')+'</button></form></div>';return}
 document.body.className=wide?'wide':''
 let nav=[t('الرئيسية','Home'),t('الخريطة','Map'),t('التنبيهات','Alerts'),t('التقارير','Reports')]
 info()
