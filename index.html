@@ -1213,4 +1213,59 @@ try{await navigator.clipboard.writeText(txt);msg7.textContent=say7('تم الن�
 function save7(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out7.textContent],{type:'text/plain;charset=utf-8'}));a.download='AquaGuard-'+snap7.forecastStart+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)}
 
 
-render()</script></body></html>
+render()
+;(()=>{
+const c=document.createElement('canvas'),g=c.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+if(!g)return
+c.setAttribute('aria-hidden','true')
+c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none'
+document.body.prepend(c)
+let seed=119,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+const {sin,cos,PI}=Math
+const banks=[[84,341,349],[90,347,355],[94,328,348],[99,304,319],[104,279,295],[110,260,282],[116,245,277],[123,236,275],[130,239,278],[138,254,289],[146,267,308],[155,279,326],[164,283,335],[174,284,341],[184,282,341],[193,273,329],[202,260,318],[213,243,307],[225,228,304],[234,219,294],[246,210,288],[257,204,281],[268,198,274],[280,194,268],[295,184,258],[307,172,250],[320,153,244],[330,135,231],[345,116,225],[360,108,216]]
+let waves=[],leaves=[]
+for(let i=0;i<3450;i++){
+ let y=86+274*rand(),j=banks.findIndex(b=>b[0]>=y),a=banks[j-1],b=banks[j],u=(y-a[0])/(b[0]-a[0]),l=a[1]+u*(b[1]-a[1]),r=a[2]+u*(b[2]-a[2])
+ let x=l+(r-l)*rand(),depth=y/360,w=Math.min((.5+rand()*5)*depth,(x-l)*.62,(r-x)*.62)
+ if(w<.18)continue
+ let gold=Math.exp(-((x-281)**2)/360)*(1-Math.min(1,Math.max(0,(y-200)/70)))
+ waves.push({x,y,w,depth,phase:rand()*6.28,rate:1.4+rand(),color:rand()<.36?'#002e36':rand()<gold?'#ffeba0':'#b1eeed',alpha:.12+.34*gold+rand()*.15})
+}
+const palms=[[9,141,12],[41,136,10],[65,134,10],[97,139,10],[72,161,11],[106,176,12],[11,167,11],[41,176,13],[72,197,11],[115,193,10],[36,223,14],[4,246,13],[15,264,14],[50,301,17],[86,300,16],[112,287,11],[136,273,10],[165,250,9],[250,143,8],[268,152,8],[361,155,8],[395,170,10],[371,178,11],[349,191,10],[380,194,11],[326,214,12],[352,207,10],[337,238,13],[310,243,12],[332,269,13],[303,278,12],[267,305,15],[301,311,14],[253,337,20],[267,351,15],[407,125,8],[461,146,7],[569,144,10],[617,128,9],[609,168,10],[555,169,7],[178,123,6],[229,128,6],[156,104,5],[54,109,5]]
+for(let [x,y,r] of palms)for(let i=0;i<14;i++){
+ let dx=(i%2?1:-1)*r*(.18+.84*rand()),dy=r*(rand()*.99-.56)
+ leaves.push({x,y,r,dx,dy,bend:r*(.31+rand()*.44),p:rand()*6,speed:1.2+rand()*.65,color:['#263009','#69700e','#192705','#a19120','#48540e'][i%5]})
+}
+let last=-100,frame=0
+function draw(ms){
+ frame=requestAnimationFrame(draw)
+ if(ms-last<32)return
+ last=ms
+ let t=ms*.001,k=Math.min(devicePixelRatio||1,1.6),W=Math.round(innerWidth*k),H=Math.round(innerHeight*k)
+ if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+ let scale=Math.max(W/1672,H/941),sx=scale*1672/640,sy=scale*941/360
+ g.setTransform(sx,0,0,sy,(W-640*sx)/2,(H-360*sy)/2)
+ g.clearRect(0,0,640,360)
+ g.lineCap='round'
+ for(let {x,y,w,depth,phase,rate,color,alpha} of waves){
+  let h=sin(y*1.7+x*.08-t*2.3+sin(x*.16+y*.2-t)),v=.5+.5*cos(phase+rate*t+h),xx=x+w*.24*sin(t+phase),yy=y+depth*(.62*h+.45*sin(phase+t))
+  g.fillStyle=color;g.globalAlpha=alpha*v*v
+  g.fillRect(xx-w*v,yy,w*2*v,.18+depth*.45)
+ }
+ for(let {x,y,r,dx,dy,bend,p,speed,color} of leaves){
+  let gust=sin(1.7*t-x*.024-y*.013)+.38*sin(3.2*t-x*.031)+.24*sin(p+speed*t)
+  let vx=dx+gust*r*.112,vy=dy+gust*dx*.076+r*.042*sin(p+3*t)
+  g.strokeStyle=color;g.globalAlpha=.77;g.lineWidth=.035*r
+  g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+vx*.54,y-bend,x+vx,y+vy)
+  for(let j=2;j<9;j++){
+   let u=j/9,px=x+vx*u*(1.08-.08*u),py=y-2*u*(1-u)*bend+vy*u*u
+   g.moveTo(px,py);g.lineTo(px+vx*.085+gust*r*.035,py+.16*r*sin(PI*u))
+  }
+  g.stroke()
+ }
+}
+function sync(){cancelAnimationFrame(frame);c.hidden=reduce.matches;if(!document.hidden&&!reduce.matches)frame=requestAnimationFrame(draw)}
+document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);sync()
+})()
+
+</script></body></html>
